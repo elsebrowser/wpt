@@ -42,5 +42,16 @@ scrollable in any of the test cases below.</p>
     <td style="width: 50%; height: 50px"></td>
   </tr>
   </table>
+</div>
+<script>
+  // With overlay scrollbars, both 50px items fit in a single column.
+  const boxes = document.querySelectorAll(".outer");
+  if (boxes[0].clientHeight === boxes[0].offsetHeight) {
+    for (const item of boxes[2].children)
+      item.style.display = "block";
+    for (const part of boxes[3].querySelectorAll("table, tbody, tr, td"))
+      part.style.display = "block";
+  }
+</script>
 </body>
 </html>
