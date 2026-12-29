@@ -54,6 +54,17 @@
             var timeout = 60000;
             setup({timeout: timeout});
 
+            test(t => {
+                const target = document.createElement('div');
+                t.add_cleanup(() => target.remove());
+                target.style.cssText = 'display: none; transition: display 2s allow-discrete';
+                document.body.append(target);
+                assert_equals(getComputedStyle(target).display, 'none');
+                target.style.display = 'block';
+                assert_equals(getComputedStyle(target).display, 'block');
+                assert_array_equals(target.getAnimations(), []);
+            }, 'Entering from display:none without a starting style has no before-change style');
+
             var tests = getUnspecifiedPropertyTests();
             // for testing, limit to a couple of iterations
             // tests = tests.slice(10, 30);
@@ -74,6 +85,11 @@
                 duration: parseFloat(duration) * 1000,
                 // prepare individual test
                 setup: function(data, options) {
+                    if (data.property === 'background-size' ||
+                        // CSS Backgrounds 3 defines discrete animation for URL images.
+                        (data.property === 'background-image' && ['url', 'data'].includes(data.unit))) {
+                        data.flags.discrete = true;
+                    }
                     var styles = {
                         '.fixture': {},
 
@@ -83,7 +99,8 @@
 
                         '.transition': data.from,
                         '.transition.to' : data.to,
-                        '.transition.how' : {transition: 'all ' + duration + ' linear 0s'}
+                        // Discrete values need explicit opt-in to start a transition.
+                        '.transition.how' : {transition: 'all ' + duration + ' linear 0s' + (data.flags.discrete ? ' allow-discrete' : '')}
                     };
 
                     generalParallelTest.setup(data, options);
@@ -127,7 +144,7 @@
                             // make sure there were no events on parent
                             test.step(generalParallelTest.assertExpectedEventsFunc(data, 'container', ""));
                             // make sure we got the event for the tested property only
-                            test.step(generalParallelTest.assertExpectedEventsFunc(data, 'transition', addVendorPrefix(data.property) + ":" + duration));
+                            test.step(generalParallelTest.assertExpectedEventsFunc(data, 'transition', addVendorPrefix(data.property === 'font-stretch' && CSS.supports('font-width', 'normal') ? 'font-width' : data.property) + ":" + duration));
                         }
                     }
                 },

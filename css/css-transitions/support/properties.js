@@ -102,7 +102,6 @@ var values =
         };
       },
       'image': function() {
-        var prefix = getValueVendorPrefix('background-image', 'linear-gradient(top, hsl(0, 80%, 70%), #bada55)');
         return {
             // Chrome implements this
             url: ['url(support/one.gif)', 'url(support/two.gif)'],
@@ -110,7 +109,7 @@ var values =
             // A hunch, as from the spec:
             // http://www.w3.org/TR/css3-transitions/#animatable-types
             // gradient: interpolated via the positions and colors of each stop. They must have the same type (radial or linear) and same number of stops in order to be animated. Note: [CSS3-IMAGES] may extend this definition.
-            gradient: [prefix + 'linear-gradient(top, hsl(0, 80%, 70%), #bada55)', prefix + 'linear-gradient(top, #bada55, hsl(0, 80%, 70%))']
+            gradient: ['linear-gradient(to bottom, hsl(0, 80%, 70%), #bada55)', 'linear-gradient(to bottom, #bada55, hsl(0, 80%, 70%))']
         };
       },
       'background-size': function() {
@@ -153,7 +152,7 @@ var values =
       },
       'display': function() {
         return {
-            'static to absolute': ['none', 'block', {discrete: true}],
+            'block to none': ['block', 'none', {discrete: true}],
             'block to inline-block': ['block', 'inline-block', {discrete: true}]
         };
       },

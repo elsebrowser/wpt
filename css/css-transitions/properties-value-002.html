@@ -72,6 +72,9 @@
                 duration: parseFloat(duration) * 1000,
                 // prepare individual test
                 setup: function(data, options) {
+                    if (data.property === 'baseline-shift' && data.unit === 'keyword') {
+                        data.flags.discrete = true;
+                    }
                     var styles = {
                         '.fixture': {},
 
@@ -81,7 +84,8 @@
 
                         '.transition': data.from,
                         '.transition.to' : data.to,
-                        '.transition.how' : {transition: 'all ' + duration + ' linear 0s'}
+                        // Discrete values need explicit opt-in to start a transition.
+                        '.transition.how' : {transition: 'all ' + duration + ' linear 0s' + (data.flags.discrete ? ' allow-discrete' : '')}
                     };
 
                     generalParallelTest.setup(data, options);
