@@ -1,9 +1,16 @@
 <!DOCTYPE html>
 <meta charset="UTF-8">
 <style>
+  /* The same lower colors as the custom highlight, painted as ordinary
+     content. A grammar overlay must cover them on either page, wherever
+     the platform grammar checker finds errors. */
+  span {
+    background-color: yellow;
+    color: blue;
+  }
   ::grammar-error {
     background-color: lime;
     color: green;
   }
 </style>
-<span>Many thing can happen.</span>
+<span contenteditable="true" spellcheck="true" lang="en">Many thing can happen.</span>
