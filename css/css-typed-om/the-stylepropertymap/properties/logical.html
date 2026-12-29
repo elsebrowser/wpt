@@ -109,11 +109,13 @@ for (const side of logical.corners) {
   runPropertyTests(`border-${side}-radius`, [
     {
       syntax: '<percentage>',
-      specified: assert_is_equal_with_range_handling
+      specified: assert_is_equal_with_range_handling,
+      computed: (_, result) => assert_is_unsupported(result)
     },
     {
       syntax: '<length>',
-      specified: assert_is_equal_with_range_handling
+      specified: assert_is_equal_with_range_handling,
+      computed: (_, result) => assert_is_unsupported(result)
     },
   ]);
 }

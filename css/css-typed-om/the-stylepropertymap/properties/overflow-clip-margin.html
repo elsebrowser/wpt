@@ -17,7 +17,7 @@ runPropertyTests('overflow-clip-margin', [
   { syntax: 'border-box' },
   { syntax: 'content-box' },
   { syntax: 'padding-box' },
-  { syntax: '<length>' },
+  { syntax: '<length>', specified: assert_is_equal_with_range_handling },
 ]);
 
 runUnsupportedPropertyTests('overflow-clip-margin', [
