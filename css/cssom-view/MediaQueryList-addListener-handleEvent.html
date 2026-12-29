@@ -104,15 +104,15 @@ promise_test(async t => {
 
 promise_test(async t => {
     const mql = await createMQL(t);
-    const global = getWindow(mql);
-    return promise_rejects_js(t, global.TypeError,
+    // The error is of the listener's realm, not that of the MediaQueryList.
+    return promise_rejects_js(t, TypeError,
                               uncaught_error_test(t, mql, () => false));
 }, "throws if handleEvent is falsy and not callable");
 
 promise_test(async t => {
     const mql = await createMQL(t);
-    const global = getWindow(mql);
-    return promise_rejects_js(t, global.TypeError,
+    // The error is of the listener's realm, not that of the MediaQueryList.
+    return promise_rejects_js(t, TypeError,
                               uncaught_error_test(t, mql, () => "str"));
 }, "throws if handleEvent is thruthy and not callable");
 </script>
