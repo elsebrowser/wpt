@@ -11,9 +11,11 @@ div {
   clear: left;
   white-space: pre;
 }
+/* Match the test’s inline background even when the font extends beyond 1em. */
+span { background: green; }
 </style>
 
 <p>Test passes if the shape below is green and if there is no red.
 
-<div>xx&#x1680;&#x2000; &#x2001;&#x2002;&#x2003; &#x2004;&#x2005;&#x2006; &#x2007;&#x2008;&#x2009;&#x200A; &#x202F;&#x205F; &#x3000;</div>
+<div>xx<span>&#x1680;&#x2000; &#x2001;&#x2002;&#x2003; &#x2004;&#x2005;&#x2006; &#x2007;&#x2008;&#x2009;&#x200A; &#x202F;&#x205F; &#x3000;</span></div>
 <div>xx</div>
