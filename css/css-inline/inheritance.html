@@ -19,10 +19,11 @@
 assert_not_inherited('alignment-baseline', 'baseline', 'middle');
 assert_not_inherited('baseline-shift', '0px', '10px');
 assert_inherited('dominant-baseline', 'auto', 'central');
-assert_not_inherited('initial-letters', 'normal', '2 3');
-assert_inherited('initial-letters-align', 'alphabetic', 'hanging');
-assert_inherited('initial-letters-wrap', 'none', 'grid');
-assert_not_inherited('initial-sizing', 'normal', 'stretch');
+assert_not_inherited('initial-letter', 'normal', '2 3');
+assert_inherited('initial-letter-align', 'alphabetic', 'hanging');
+assert_inherited('initial-letter-wrap', 'none', 'grid');
+// Test the size alone as well as the explicit sink above.
+assert_not_inherited('initial-letter', 'normal', '2');
 // https://www.w3.org/TR/CSS2/visudet.html#propdef-line-height
 assert_inherited('line-height', 'normal', '20px');
 assert_not_inherited('vertical-align', 'baseline', '10px');
