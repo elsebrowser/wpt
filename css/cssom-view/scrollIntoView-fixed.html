@@ -238,10 +238,15 @@
           reset()
           const container = frames[0].document.querySelector('.fixedContainer.scrollable');
           const target = container.querySelector('.target');
+          // The fixed box is right-aligned in a viewport-relative iframe.
+          // At maximum scroll the target ends at the scrollport's far edge.
+          const frame = iframe.getBoundingClientRect();
+          const box = container.getBoundingClientRect();
+          const x = frame.left + iframe.clientLeft + box.left + container.clientWidth - target.offsetWidth;
+          const y = frame.top + iframe.clientTop + box.top + container.clientHeight - target.offsetHeight;
           target.scrollIntoView({block: 'start', inline: 'start'});
-          // Large approx to account for differences like scrollbars
-          assert_approx_equals(window.scrollX, 740, 20, 'must scroll outer window [scrollX]');
-          assert_approx_equals(window.scrollY, 360, 20, 'must scroll outer window [scrollY]');
+          assert_approx_equals(window.scrollX, x, 1, 'must scroll outer window [scrollX]');
+          assert_approx_equals(window.scrollY, y, 1, 'must scroll outer window [scrollY]');
           assert_approx_equals(container.scrollLeft, 145, 20,
               'scrollIntoView in container [scrollLeft]');
           assert_approx_equals(container.scrollTop, 145, 20,
