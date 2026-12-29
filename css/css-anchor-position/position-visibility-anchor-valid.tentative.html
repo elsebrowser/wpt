@@ -33,6 +33,6 @@
 <div id="target3" class="target hidden" style="position-anchor: --does-not-exist; top: anchor(bottom);">target3</div>
 <div id="target4" class="target hidden" style="position-anchor: --does-not-exist; position-area: block-end">target4</div>
 
-<!-- #target5 should not be visible because the default anchor does not exist
-     (even though the anchor function doesn't use it) -->
-<div id="target5" class="target hidden" style="position-anchor: --does-not-exist; top: anchor(--a1 bottom);">target5</div>
+<!-- #target5 must stay hidden. Its top uses a valid explicit anchor,
+     but its left references the missing default anchor with a fallback. -->
+<div id="target5" class="target hidden" style="position-anchor: --does-not-exist; top: anchor(--a1 bottom); left: anchor(left, 100px);">target5</div>
