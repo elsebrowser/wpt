@@ -16,10 +16,11 @@
 runPropertyTests('overflow-wrap', [
   { syntax: 'normal' },
   { syntax: 'break-word' },
-  { syntax: 'break-spaces' },
+  { syntax: 'anywhere' },
 ]);
 
-runUnsupportedPropertyTests('overflow-wrap', [
+runInvalidKeywordTests('overflow-wrap', ['break-spaces']);
+runInvalidKeywordTests('overflow-wrap', [
   'break-overflow break-spaces'
 ]);
 

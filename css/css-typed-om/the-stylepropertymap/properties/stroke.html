@@ -13,9 +13,10 @@
 <script>
 'use strict';
 
+runInvalidKeywordTests('stroke', ['red gray']);
 runUnsupportedPropertyTests('stroke', [
   'black',
-  'red gray',
+  'url(#paint) gray',
 ]);
 
 </script>

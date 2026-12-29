@@ -34,7 +34,8 @@ runPropertyTests('column-rule-width', [
 ]);
 
 runUnsupportedPropertyTests('column-rule-width', [
-  'thin', 'medium', 'thick', '2px', '3px',
+  // Single widths are typed, as checked above. Lists are opaque.
+  'thin, thick', 'medium, 2px', '2px, 3px',
   '4px, 5px', 'thin, medium, thick',
 ]);
 

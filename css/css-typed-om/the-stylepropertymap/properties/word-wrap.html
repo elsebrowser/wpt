@@ -16,10 +16,11 @@
 runPropertyTests('word-wrap', [
   { syntax: 'normal' },
   { syntax: 'break-word' },
-  { syntax: 'break-spaces' },
+  { syntax: 'anywhere' },
 ]);
 
-runUnsupportedPropertyTests('word-wrap', [
+runInvalidKeywordTests('word-wrap', ['break-spaces']);
+runInvalidKeywordTests('word-wrap', [
   'break-word break-spaces'
 ]);
 

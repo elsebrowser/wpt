@@ -13,8 +13,9 @@
 <script>
 'use strict';
 
+runInvalidKeywordTests('transform-style', ['auto']);
 runPropertyTests('transform-style', [
-  { syntax: 'auto' },
+
   { syntax: 'flat' },
   { syntax: 'preserve-3d' },
 ]);

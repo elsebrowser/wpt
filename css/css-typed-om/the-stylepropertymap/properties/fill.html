@@ -13,9 +13,10 @@
 <script>
 'use strict';
 
+runInvalidKeywordTests('fill', ['red gray']);
 runUnsupportedPropertyTests('fill', [
   'black',
-  'red gray',
+  'url(#paint) gray',
 ]);
 
 </script>

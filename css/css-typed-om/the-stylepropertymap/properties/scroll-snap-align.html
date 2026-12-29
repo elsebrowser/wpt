@@ -16,19 +16,19 @@
 runPropertyTests('scroll-snap-align', [
   {
     syntax: 'none',
-    computed: assert_is_unsupported
+    computed: (_, result) => assert_is_unsupported(result)
   },
   {
     syntax: 'start',
-    computed: assert_is_unsupported
+    computed: (_, result) => assert_is_unsupported(result)
   },
   {
     syntax: 'end',
-    computed: assert_is_unsupported
+    computed: (_, result) => assert_is_unsupported(result)
   },
   {
     syntax: 'center',
-    computed: assert_is_unsupported
+    computed: (_, result) => assert_is_unsupported(result)
   },
 ]);
 

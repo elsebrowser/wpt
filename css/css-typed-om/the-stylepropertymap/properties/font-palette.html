@@ -19,8 +19,9 @@ runPropertyTests('font-palette', [
   { syntax: 'dark' },
 ]);
 
+runInvalidKeywordTests('font-palette', ['Augusta']);
 runUnsupportedPropertyTests('font-palette', [
-  'Augusta'
+  '--Augusta'
 ]);
 
 </script>

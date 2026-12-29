@@ -19,8 +19,9 @@ runPropertyTests('text-overflow', [
   { syntax: 'fade' },
 ]);
 
+runInvalidKeywordTests('text-overflow', ['fade(1px, 50%)']);
 runUnsupportedPropertyTests('text-overflow', [
-  'clip ellipsis', '"..."', 'fade(1px, 50%)'
+  'clip ellipsis', '"..."', 'fade(1px) fade(50%)'
 ]);
 
 </script>

@@ -29,6 +29,11 @@ runPropertyTests('shape-image-threshold', [
     syntax: '<number>',
     computed: assert_is_equal_with_clamping
   },
+  {
+    syntax: '<percentage>',
+    computed: (input, result) => assert_style_value_equals(result,
+        CSS.number(Math.max(0, Math.min(1, input.to('percent').value / 100))))
+  },
 ]);
 
 </script>

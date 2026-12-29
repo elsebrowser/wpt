@@ -14,15 +14,15 @@
 'use strict';
 
 runPropertyTests('stroke-linejoin', [
-  { syntax: 'crop' },
+  { syntax: 'miter-clip' },
   { syntax: 'arcs' },
   { syntax: 'miter' },
   { syntax: 'bevel' },
   { syntax: 'round' },
-  { syntax: 'stupid' },
 ]);
 
-runUnsupportedPropertyTests('stroke-linejoin', [
+runInvalidKeywordTests('stroke-linejoin', ['crop', 'stupid']);
+runInvalidKeywordTests('stroke-linejoin', [
   'crop bevel', 'round arcs'
 ]);
 

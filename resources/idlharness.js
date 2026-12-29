@@ -3044,8 +3044,9 @@ IdlInterface.prototype.test_interface_of = function(desc, obj, exception, expect
                 }
                 else
                 {
-                    assert_own_property(obj.constructor, member.name, "interface object must have static operation as own property");
-                    fn = obj.constructor[member.name];
+                    // Static operations belong to the declaring interface, even for subclass instances.
+                    assert_own_property(self[this.name], member.name, "interface object must have static operation as own property");
+                    fn = self[this.name][member.name];
                 }
 
                 var minLength = minOverloadLength(this.members.filter(function(m) {

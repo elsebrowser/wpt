@@ -13,8 +13,9 @@
 <script>
 'use strict';
 
+runInvalidKeywordTests('perspective-origin', ['none']);
+runUnsupportedPropertyTests('perspective-origin', ['10px 20px']);
 runPropertyTests('perspective-origin', [
-  { syntax: 'none' },
   { syntax: '<position>' },
 ]);
 
