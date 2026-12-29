@@ -1,8 +1,8 @@
 <!doctype html>
 <meta charset=utf-8>
-<title>scroll-snap-type on non-scrollers traps snap positions</title>
+<title>scroll-snap-type on non-scrollers does not trap snap positions</title>
 <link rel=author title="Tab Atkins-Bittner" href="https://www.xanthir.com/contact/">
-<link rel="help" href="https://drafts.csswg.org/css-scroll-snap/#captures-snap-positions">
+<link rel="help" href="https://drafts.csswg.org/css-scroll-snap/#scroll-snap-model">
 <script src="/resources/testharness.js"></script>
 <script src="/resources/testharnessreport.js"></script>
 <style>
@@ -19,11 +19,11 @@
   scroll-snap-type: block mandatory;
 }
 .item.snapped {
-  background: green;
+  background: red;
   scroll-snap-align: center;
 }
 .subitem {
-  background: red;
+  background: green;
   height: 100px;
   scroll-snap-align: center;
 }
@@ -31,13 +31,7 @@
 </style>
 
 
-<!--
-Boxes with a non-none value for scroll-snap-type
-will capture snap positions from their descendents,
-preventing them from affecting higher-up scrollers,
-even if they are not, themselves, scrollers.
--->
-
+<!-- Only a scroll container can capture the subitem’s snap position. -->
 <div class=scroller>
   <div class=item></div>
   <div class=item><div class=subitem></div></div>
@@ -49,7 +43,7 @@ even if they are not, themselves, scrollers.
 
 test(()=>{
   const el = document.querySelector('.scroller');
-  assert_equals(el.scrollTop, 200);
-}, "The third item should be snapped to by default, not the second's child.");
+  assert_equals(el.scrollTop, 100);
+}, "The scroller snaps to the second item's child through its non-scrolling parent.");
 
 </script>
