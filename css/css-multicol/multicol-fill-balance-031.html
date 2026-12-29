@@ -5,7 +5,9 @@
 <link rel="match" href="../reference/ref-filled-green-100px-square.xht">
 <p>Test passes if there is a filled green square and <strong>no red</strong>.</p>
 <div style="position:absolute; z-index:1; width:100px; height:100px; background:green;"></div>
-<div style="columns:2; width:100px; orphans:1; widows:1; color:red; background:red;">
+<!-- Leave 36px after the margin so FAIL fits by itself in a 16px
+     serif font, while the ruby and the word still wrap separately. -->
+<div style="columns:2; column-gap:8px; width:100px; orphans:1; widows:1; color:red; background:red;">
   <div style="margin-left:10px;">
     <ruby>
       <rt>x</rt>
