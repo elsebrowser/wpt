@@ -65,13 +65,16 @@ div, span {
  <div></div>
 </ol>
 <ol reversed>
- <ol reversed>
-  <li style="counter-increment: list-item 3"></li>
-  <li style="counter-increment: list-item 1"></li>
-  <li style="counter-increment: list-item 8"></li>
-  <div></div>
-  <div></div>
- </ol>
+ <!-- Keep the nested reset out of scope for the following items. -->
+ <div>
+  <ol reversed>
+   <li style="counter-increment: list-item 3"></li>
+   <li style="counter-increment: list-item 1"></li>
+   <li style="counter-increment: list-item 8"></li>
+   <div></div>
+   <div></div>
+  </ol>
+ </div>
  <li style="counter-increment: list-item 3"><span><span></span></span></li>
  <li style="counter-increment: list-item 1"><span><span></span></span></li>
  <li style="counter-increment: list-item 8"><span><span></span></span></li>

@@ -43,11 +43,14 @@ ol::before, li::before {
  </li>
 </ol>
 <ol start="-6">
- <ol start="3">
-  <li style="counter-increment: list-item 3">
-  <li style="counter-increment: list-item 1">
-  <li style="counter-increment: list-item 8">
- </ol>
+ <!-- Keep the nested reset out of scope for the following items. -->
+ <div>
+  <ol start="3">
+   <li style="counter-increment: list-item 3">
+   <li style="counter-increment: list-item 1">
+   <li style="counter-increment: list-item 8">
+  </ol>
+ </div>
  <li style="counter-increment: list-item 3">
  <li style="counter-increment: list-item 1">
  <li style="counter-increment: list-item 8">

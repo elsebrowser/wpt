@@ -49,11 +49,14 @@ ol::before, li::before {
  </li>
 </ol>
 <ol reversed>
- <ol reversed>
-  <li style="counter-increment: list-item 3; counter-set: list-item 5">
-  <li style="counter-increment: list-item 1">
-  <li style="counter-increment: list-item 8">
- </ol>
+ <!-- Keep the nested reset out of scope for the following items. -->
+ <div>
+  <ol reversed>
+   <li style="counter-increment: list-item 3; counter-set: list-item 5">
+   <li style="counter-increment: list-item 1">
+   <li style="counter-increment: list-item 8">
+  </ol>
+ </div>
  <li style="counter-increment: list-item 3">
  <li style="counter-increment: list-item 1">
  <li style="counter-increment: list-item 8; counter-set: list-item 5">
